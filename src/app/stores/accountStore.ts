@@ -20,7 +20,7 @@ export const useAccountStore = create<AccountState>((set, get) => ({
   accounts: [
     {
       type: "StandardTradingAccount",
-      id: "9860900",
+      id: "DEMO-9860900",
       active: false,
       demo: true,
       equity: 1500,
