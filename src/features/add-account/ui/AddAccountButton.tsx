@@ -1,14 +1,14 @@
+import { useActiveStandardCount } from "../../../app/stores/accountStore";
+
 interface Props {
-  activeCount: number;
   className?: string;
 }
 
-export const AddAccountButton: React.FC<Props> = ({
-  activeCount,
-  className,
-}) => {
+export const AddAccountButton: React.FC<Props> = ({ className }) => {
+  const activeCount = useActiveStandardCount();
+
   const handleAdd = () => {
-    if (activeCount >= 5) {
+    if (activeCount >= 3) {
       alert("Нельзя добавить больше 5 активных счетов");
       return;
     }

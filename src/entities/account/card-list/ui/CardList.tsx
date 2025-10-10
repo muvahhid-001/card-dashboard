@@ -1,17 +1,11 @@
-import type { Account } from "../../model/types";
 import st from "./CardList.module.scss";
 import { AddAccountButton } from "../../../../features/add-account/ui/AddAccountButton";
 import { StandardTradingAccountCard } from "../../accounts/ui/StandardTradingAccountCard/StandardTradingAccountCard";
 import { AppTradingAccountCard } from "../../accounts/ui/AppTradingAccountCard/AppTradingAccountCard";
+import { useAccountStore } from "../../../../app/stores/accountStore";
 
-interface Props {
-  accounts: Account[];
-}
-
-export const CardList: React.FC<Props> = ({ accounts }) => {
-  const activeStandardCount = accounts.filter(
-    (a) => a.type === "StandardTradingAccount" && a.active
-  ).length;
+export const CardList: React.FC = () => {
+  const accounts = useAccountStore((state) => state.accounts);
 
   return (
     <section className={st.CardList}>
@@ -26,7 +20,7 @@ export const CardList: React.FC<Props> = ({ accounts }) => {
         }
         return null;
       })}
-      <AddAccountButton activeCount={activeStandardCount} className={st.add} />
+      <AddAccountButton className={st.add} />
     </section>
   );
 };

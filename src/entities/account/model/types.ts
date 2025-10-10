@@ -1,9 +1,4 @@
-export interface AppTradingAccount {
-  type: "AppTradingAccount";
-  id: string;
-  balance: number;
-}
-
+// model/types.ts
 export interface StandardTradingAccount {
   type: "StandardTradingAccount";
   id: string;
@@ -15,4 +10,10 @@ export interface StandardTradingAccount {
   data: Array<{ timestamp: number; value: number }>;
 }
 
-export type Account = AppTradingAccount | StandardTradingAccount;
+export interface AppTradingAccount {
+  type: "AppTradingAccount";
+  id: string;
+  balance: number;
+}
+
+export type Account = StandardTradingAccount | AppTradingAccount;

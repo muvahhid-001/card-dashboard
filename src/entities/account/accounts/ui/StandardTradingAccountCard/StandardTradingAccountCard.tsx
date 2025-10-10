@@ -1,51 +1,53 @@
 import React, { useState } from "react";
 import ChartMini from "../../../../../shared/ui/ChartMini/ChartMini";
-import st from "./StandardTradingAccountCard.module.scss";
 import type { StandardTradingAccount } from "../../../model/types";
 import { useTranslation } from "react-i18next";
+import { useAccountStore } from "../../../../../app/stores/accountStore";
+
+import st from "./StandardTradingAccountCard.module.scss";
 
 interface Props {
   account: StandardTradingAccount;
 }
 
 export const StandardTradingAccountCard: React.FC<Props> = ({ account }) => {
-  const [isReactivated, setIsReactivated] = useState(account.active);
   const [isLoading, setIsLoading] = useState(false);
   const { t } = useTranslation();
+  const reactivateAccount = useAccountStore((state) => state.reactivateAccount);
 
   const handleToggle = () => {
-    if (!isReactivated && !isLoading) {
+    if (!account.active && !isLoading) {
       setIsLoading(true);
       setTimeout(() => {
         setIsLoading(false);
-        setIsReactivated(true);
+        reactivateAccount(account.id);
       }, 1500);
     }
   };
 
   const cardClass = account.demo
     ? st.demo
-    : isReactivated
+    : account.active
     ? st["standard-active"]
     : st["standard-inactive"];
 
   const statusClass = account.demo
     ? st.statusDemo
-    : isReactivated
+    : account.active
     ? st.statusActive
     : st.statusInactive;
 
   return (
     <div className={`${st.card} ${cardClass}`}>
       <div className={`${st.firstBlock} ${statusClass}`}>
-        {!isReactivated && !account.demo && (
+        {!account.active && !account.demo && (
           <span className={st.inactiveMark}></span>
         )}
         <h3 className={st.cardName}>{account.id}</h3>
         <p className={st.currency}>{account.currency}</p>
       </div>
 
-      {(isReactivated || account.demo) && (
+      {(account.active || account.demo) && (
         <div className={st.lastBlock}>
           <p className={st.equity}>
             {t("equity")} - {account.equity} USD
@@ -57,7 +59,7 @@ export const StandardTradingAccountCard: React.FC<Props> = ({ account }) => {
       )}
 
       <div className={st.footer}>
-        {!isReactivated && !account.demo ? (
+        {!account.active && !account.demo ? (
           <>
             <span className={st.deactivated}>
               {isLoading ? t("reactivating") : t("reactivate")}
@@ -65,7 +67,7 @@ export const StandardTradingAccountCard: React.FC<Props> = ({ account }) => {
             <label className={st.switch}>
               <input
                 type="checkbox"
-                checked={isLoading || isReactivated}
+                checked={isLoading || account.active}
                 disabled={isLoading}
                 onChange={handleToggle}
               />
@@ -76,7 +78,7 @@ export const StandardTradingAccountCard: React.FC<Props> = ({ account }) => {
           </>
         ) : (
           <>
-            {isReactivated && !account.demo && (
+            {account.active && !account.demo && (
               <button className={st.deposit}></button>
             )}
             <ChartMini leverage={account.leverage} />
