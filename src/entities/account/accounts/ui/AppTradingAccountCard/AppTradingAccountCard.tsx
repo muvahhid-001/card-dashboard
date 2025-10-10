@@ -1,7 +1,8 @@
-import React, { memo } from "react";
-import st from "./AppTradingAccountCard.module.scss";
+import { memo } from "react";
 import type { AppTradingAccount } from "../../../model/types";
 import { useTranslation } from "react-i18next";
+
+import st from "./AppTradingAccountCard.module.scss";
 
 interface Props {
   account: AppTradingAccount;

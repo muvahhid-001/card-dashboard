@@ -1,7 +1,8 @@
 import { CardList } from "../../entities/account/card-list/ui/CardList";
-import st from "./DashboardPage.module.scss";
 import LeftMenu from "../../widgets/left-menu/ui/LeftMenu";
 import { TopMenu } from "../../widgets/top-menu/ui/TopMenu";
+
+import st from "./DashboardPage.module.scss";
 
 export const DashboardPage: React.FC = () => {
   return (

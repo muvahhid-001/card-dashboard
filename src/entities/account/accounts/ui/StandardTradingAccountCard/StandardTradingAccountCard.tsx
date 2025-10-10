@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ChartMini from "../../../../../shared/ui/ChartMini/ChartMini";
 import type { StandardTradingAccount } from "../../../model/types";
 import { useTranslation } from "react-i18next";
