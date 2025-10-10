@@ -1,0 +1,43 @@
+.CardList {
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.add {
+  all: unset;
+  cursor: pointer;
+  position: relative;
+  width: 15.2rem;
+  height: 12rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background-color: rgb(130, 130, 130);
+  }
+
+  &::before {
+    width: 50%;
+    height: 0.5rem;
+    top: 50%;
+    left: 25%;
+    transform: translateY(-50%);
+  }
+
+  &::after {
+    width: 0.5rem;
+    height: 60%;
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+  }
+}

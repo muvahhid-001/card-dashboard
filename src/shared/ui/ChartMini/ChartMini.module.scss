@@ -1,0 +1,16 @@
+.ChartMini {
+  width: 120px;
+  height: 50px;
+  background-color: rgba(128, 128, 128, 0.1);
+  border-radius: 0.3rem;
+  margin-left: auto;
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.2));
+  }
+}
